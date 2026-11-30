@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>MindFlow - MindMeister Style Web App</title>
   <link rel="icon" type="image/png" href="/icons/icon48.png">
   <link rel="stylesheet" href="./src/styles/main.css">
@@ -71,7 +71,7 @@
           <span id="save-status" style="font-size: 11px; color: #10b981;">● 保存済み</span>
         </div>
 
-        <div style="display: flex; gap: 8px; align-items: center;">
+        <div class="editor-tools" style="display: flex; gap: 8px; align-items: center;">
           <!-- 表示形式切り替え -->
           <div class="layout-picker-wrapper">
             <button id="btn-layout-picker" class="btn btn-sm" title="表示形式を切り替え (マインドマップ / 組織図 / リスト)">
@@ -155,8 +155,21 @@
           <div><kbd>Ctrl + V</kbd> 画像貼付</div>
         </div>
       </div>
+
+      <!-- スマホ用ツールバー（タッチ端末のときだけ表示。PCでは非表示） -->
+      <div id="mobile-toolbar" class="mobile-toolbar" role="toolbar" aria-label="ノード操作">
+        <button type="button" id="mb-add-child" class="mb-btn"><span class="mb-ico">＋</span><span class="mb-label">子を追加</span></button>
+        <button type="button" id="mb-add-sibling" class="mb-btn"><span class="mb-ico">⇣</span><span class="mb-label">兄弟を追加</span></button>
+        <button type="button" id="mb-edit" class="mb-btn"><span class="mb-ico">✎</span><span class="mb-label">編集</span></button>
+        <button type="button" id="mb-delete" class="mb-btn mb-danger"><span class="mb-ico">🗑</span><span class="mb-label">削除</span></button>
+        <button type="button" id="mb-undo" class="mb-btn"><span class="mb-ico">↶</span><span class="mb-label">元に戻す</span></button>
+        <button type="button" id="mb-fit" class="mb-btn"><span class="mb-ico">⤢</span><span class="mb-label">全体を表示</span></button>
+      </div>
     </main>
   </div>
+
+  <!-- スマホでサイドバーを開いたときの暗い背景（タップで閉じる） -->
+  <div id="mobile-backdrop" class="mobile-backdrop"></div>
 
   <!-- GitHub 連携設定モーダル -->
   <div id="github-modal" class="modal-overlay">

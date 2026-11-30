@@ -20,6 +20,7 @@ import {
 } from './storage/github';
 import { compressImageToBase64, loadImageUrlToCompressed, CompressedImage } from './utils/image';
 import { MindMapDocument, ViewMode } from './storage/types';
+import { isTouchUI, toggleMobileSidebar, setupMobileShell, setupMobileToolbar, applyMobileInitialView } from './mobile';
 
 // DOM Elements
 const sidebar = document.getElementById('sidebar') as HTMLElement;
@@ -75,6 +76,7 @@ async function init() {
   setupUIEvents();
   setupGitHubEvents();
   setupRichContentHandlers();
+  setupMobileShell();
   updateGitHubBadge();
 
   try {
@@ -141,6 +143,7 @@ async function loadMapIntoCanvas(doc: MindMapDocument) {
     }
 
     setupFreeMovePlugin();
+    setupMobileToolbar(mind);
 
     mind.bus.addListener('operation', () => {
       scheduleAutoSave();
@@ -153,6 +156,7 @@ async function loadMapIntoCanvas(doc: MindMapDocument) {
   }
 
   applyViewMode(doc.viewMode || 'mindmap', false);
+  applyMobileInitialView(mind);
 }
 
 // ==========================================
@@ -483,6 +487,11 @@ async function renderSidebarList() {
 
 function setupUIEvents() {
   btnToggleSidebar.addEventListener('click', () => {
+    // スマホでは地図の上に重ねて出す（PCは今までどおり横に開閉）
+    if (isTouchUI()) {
+      toggleMobileSidebar();
+      return;
+    }
     sidebar.classList.toggle('collapsed');
   });
 

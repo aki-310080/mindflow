@@ -513,3 +513,349 @@ body {
 .branch-move-handle:active {
   cursor: grabbing;
 }
+
+/* ==========================================
+   スマホ（タッチ端末）用の画面
+   PC（マウスのある端末）にはこのブロックは一切効かない。
+   ========================================== */
+.mobile-toolbar,
+.mobile-backdrop {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  html,
+  body {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .app-layout {
+    height: 100%;
+  }
+
+  /* --- サイドバー: 普段は隠し、☰ で上に重ねて出す --- */
+  .sidebar,
+  .sidebar.collapsed {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(86vw, 340px);
+    min-width: 0;
+    margin-left: 0;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    transform: translateX(-105%);
+    transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 90;
+    box-shadow: 0 10px 40px rgba(15, 23, 42, 0.25);
+  }
+
+  body.mobile-sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 80;
+  }
+
+  body.mobile-sidebar-open .mobile-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sidebar-brand {
+    font-size: 18px;
+  }
+
+  .map-list {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .map-card {
+    padding: 13px 14px;
+  }
+
+  .map-card:hover {
+    transform: none;
+  }
+
+  .map-card-title {
+    font-size: 16px;
+  }
+
+  .map-card-meta {
+    font-size: 12px;
+  }
+
+  .map-card .btn-delete {
+    min-width: 44px;
+    min-height: 44px;
+    margin: -10px -10px -10px 0;
+    font-size: 16px;
+  }
+
+  /* --- ボタン全般: 指で押しやすい大きさ --- */
+  .btn,
+  .btn-sm {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 15px;
+    border-radius: 10px;
+  }
+
+  .btn:hover {
+    background: var(--surface-color);
+  }
+
+  .btn:active {
+    background: #e2e8f0;
+  }
+
+  /* --- 上のバー: 1段目=☰とタイトル、2段目=横にスクロールできる道具 --- */
+  .editor-navbar {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: calc(6px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 6px calc(10px + env(safe-area-inset-left));
+  }
+
+  .editor-title-group {
+    width: 100%;
+    gap: 8px;
+  }
+
+  #btn-toggle-sidebar {
+    min-width: 44px;
+    font-size: 20px;
+    padding: 0 10px;
+  }
+
+  .editor-title-input {
+    flex: 1;
+    min-width: 0;
+    font-size: 17px;
+    padding: 8px 8px;
+  }
+
+  #save-status {
+    font-size: 12px !important;
+    white-space: nowrap;
+  }
+
+  .editor-tools {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex-wrap: nowrap;
+    gap: 6px !important;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .editor-tools::-webkit-scrollbar {
+    display: none;
+  }
+
+  .editor-tools > div[style*='width: 1px'] {
+    display: none;
+  }
+
+  /* 自由配置・位置リセットはマウス（Shift+ドラッグ）前提なのでスマホでは隠す */
+  #btn-free-move,
+  #btn-reset-positions {
+    display: none;
+  }
+
+  .editor-tools .btn {
+    flex-shrink: 0;
+  }
+
+  /* 表示形式ポップオーバーは横スクロール欄に切られないよう画面に固定 */
+  .layout-popover {
+    position: fixed;
+    top: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    margin-top: 8px;
+    max-width: calc(100vw - 24px);
+  }
+
+  .layout-card {
+    width: 96px;
+    height: 96px;
+  }
+
+  .layout-card-label {
+    font-size: 13px;
+  }
+
+  /* --- 地図エリア --- */
+  .main-workspace {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .canvas-area {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+
+  .shortcuts-help {
+    display: none;
+  }
+
+  /* 編集中の文字欄: iOS が拡大しないよう 16px 以上 */
+  .map-container #input-box {
+    min-height: 1.6em;
+  }
+
+  #outline-container {
+    padding: 16px 12px 24px;
+    font-size: 16px;
+  }
+
+  /* --- 下のツールバー --- */
+  .mobile-toolbar {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px calc(6px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));
+    background: rgba(255, 255, 255, 0.97);
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.06);
+    z-index: 40;
+    flex-shrink: 0;
+  }
+
+  .mb-btn {
+    min-height: 52px;
+    min-width: 44px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 2px;
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .mb-btn:active:not(:disabled) {
+    background: #e0f2fe;
+  }
+
+  .mb-btn:disabled {
+    color: #cbd5e1;
+  }
+
+  .mb-ico {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .mb-label {
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .mb-danger:not(:disabled) {
+    color: #dc2626;
+  }
+
+  .mobile-toolbar.has-selection #mb-add-child:not(:disabled) {
+    color: var(--primary-color);
+  }
+
+  /* --- GitHub 設定モーダル --- */
+  .modal-overlay {
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .modal-card {
+    width: 100%;
+    padding: 18px 16px;
+  }
+
+  .form-input {
+    font-size: 16px;
+    padding: 10px 12px;
+    min-height: 44px;
+  }
+
+  .form-label {
+    font-size: 13px;
+  }
+
+  .help-box {
+    font-size: 13px;
+  }
+
+  #btn-close-modal {
+    min-width: 44px;
+  }
+}
+
+/* スマホを横向きにしたとき: 縦が狭いので上下のバーを薄くする */
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  .editor-navbar {
+    flex-wrap: nowrap;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .editor-title-group {
+    width: auto;
+    flex: 0 1 45%;
+    min-width: 0;
+  }
+
+  #save-status {
+    display: none;
+  }
+
+  .editor-tools {
+    width: auto;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .mb-btn {
+    min-height: 44px;
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .mobile-toolbar {
+    padding-top: 4px;
+    padding-bottom: calc(4px + env(safe-area-inset-bottom));
+  }
+}
