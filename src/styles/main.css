@@ -513,3 +513,58 @@ body {
 .branch-move-handle:active {
   cursor: grabbing;
 }
+
+/* ノード内画像: クリックで拡大できることを示す */
+.map-container .me-tpc > img,
+.mindflow-outline-media img {
+  cursor: zoom-in;
+}
+
+/* 画像の拡大表示ポップアップ */
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.85);
+  cursor: zoom-out;
+  touch-action: none;
+}
+
+.image-lightbox.open {
+  display: flex;
+}
+
+.image-lightbox-img {
+  max-width: calc(100vw - 48px);
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  object-fit: contain;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 20px 40px rgb(0 0 0 / 0.4);
+  cursor: default;
+}
+
+.image-lightbox-close {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  color: #0f172a;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.3);
+}
+
+.image-lightbox-close:hover {
+  background: #fff;
+}

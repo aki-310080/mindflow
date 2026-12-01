@@ -20,6 +20,7 @@ import {
 } from './storage/github';
 import { compressImageToBase64, loadImageUrlToCompressed, CompressedImage } from './utils/image';
 import { MindMapDocument, ViewMode } from './storage/types';
+import { enableImageLightbox } from './utils/lightbox';
 
 // DOM Elements
 const sidebar = document.getElementById('sidebar') as HTMLElement;
@@ -75,6 +76,9 @@ async function init() {
   setupUIEvents();
   setupGitHubEvents();
   setupRichContentHandlers();
+  // ノード内画像（マップ・リスト）をクリック／タップで拡大表示
+  enableImageLightbox(mapContainer, (t) => t.closest('.me-tpc')?.querySelector(':scope > img') ?? null);
+  enableImageLightbox(outlineContainer, (t) => (t.closest('.mindflow-outline-media')?.querySelector('img') ?? null));
   updateGitHubBadge();
 
   try {
